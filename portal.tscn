@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ck4jccxhx77ep"]
+
+[ext_resource type="Script" uid="uid://du3fng787t1tg" path="res://portal.gd" id="1_ef3v5"]
+[ext_resource type="Texture2D" uid="uid://b77is2p8s47nw" path="res://pngegg.png" id="2_grrij"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8w0r3"]
+size = Vector3(5.5, 3.5, 0.1)
+
+[node name="Portal" type="Area3D" unique_id=272989210]
+script = ExtResource("1_ef3v5")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1348253955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16252184, 0, 0)
+texture = ExtResource("2_grrij")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1256121575]
+shape = SubResource("BoxShape3D_8w0r3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
